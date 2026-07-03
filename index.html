@@ -176,6 +176,8 @@ nav ul li.active::after,nav ul li:hover::after{width:100%}
 .stream-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,169,110,.06)}
 .video-section{margin:2.5rem 0;border:.5px solid var(--border);overflow:hidden}
 .video-thumb-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;cursor:pointer;display:block;background:#000}
+.video-embed-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.video-embed-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
 .video-thumb-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:filter .4s,transform .6s var(--ease)}
 .video-thumb-wrap:hover img{filter:brightness(.38);transform:scale(1.03)}
 .video-play-btn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;z-index:2}
@@ -209,6 +211,21 @@ nav ul li.active::after,nav ul li:hover::after{width:100%}
 .anatomy-text{font-family:var(--fs);font-size:.97rem;color:var(--muted2);line-height:1.85}
 .anatomy-text strong{color:var(--cream);font-weight:600}
 .kw-block{margin-top:2.5rem;border:.5px solid var(--border);overflow:hidden}
+.related-block{margin-top:2.5rem}
+.related-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.related-title{font-family:var(--fm);font-size:.58rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.related-sub{font-family:var(--fs);font-size:.82rem;color:var(--muted);font-style:italic}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);border:.5px solid var(--border)}
+.related-card{background:var(--bg);cursor:pointer;transition:background .3s var(--ease)}
+.related-card:hover{background:var(--bg2)}
+.related-thumb{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--bg3)}
+.related-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.related-card:hover .related-thumb img{transform:scale(1.06)}
+.related-thumb-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1610 0%,#0a0a0a 100%)}
+.related-card-body{padding:.9rem 1rem}
+.related-card-director{font-family:var(--fm);font-size:.48rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;opacity:.8;margin-bottom:.3rem}
+.related-card-title{font-family:var(--fd);font-size:1.05rem;color:var(--cream);line-height:1.15}
+@media(max-width:600px){.related-grid{grid-template-columns:repeat(2,1fr)}}
 .kw-block-head{padding:1.1rem 1.6rem;background:var(--bg2);border-bottom:.5px solid var(--border);display:flex;align-items:center;gap:1rem}
 .kw-block-title{font-family:var(--fm);font-size:.52rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
 .kw-block-sub{font-family:var(--fs);font-size:.88rem;color:var(--muted);font-style:italic}
@@ -1675,6 +1692,47 @@ async function searchMovieImg(title, year, sz, posterOnly) {
   });
 }
 
+function getRelatedScenes(scene, limit) {
+  limit = limit || 4;
+  const candidates = SCENES.filter(s => s.id !== scene.id).map(s => {
+    const sharedTags = (s.tags||[]).filter(t => (scene.tags||[]).includes(t)).length;
+    const sameDirector = s.did === scene.did ? 1 : 0;
+    const score = sharedTags * 2 + sameDirector;
+    return { scene: s, score };
+  }).filter(c => c.score > 0);
+  candidates.sort((a,b) => b.score - a.score || Math.random() - 0.5);
+  return candidates.slice(0, limit).map(c => c.scene);
+}
+
+async function getMovieTrailer(title, year) {
+  const k = `trailer_${title}_${year}`;
+  if (IC[k] !== undefined) return IC[k];
+  return _tmdbEnqueue(async () => {
+    if (IC[k] !== undefined) return IC[k];
+    try {
+      const q = encodeURIComponent(title);
+      const r = await _tmdbFetch(`https://api.themoviedb.org/3/search/movie?api_key=${TK}&query=${q}&year=${year}&language=it&include_adult=false`);
+      if (!r.ok) return null;
+      const d = await r.json();
+      let movie = d.results && d.results[0];
+      if (!movie) {
+        const r2 = await _tmdbFetch(`https://api.themoviedb.org/3/search/movie?api_key=${TK}&query=${q}&language=it`);
+        if (r2.ok) { const d2 = await r2.json(); movie = d2.results && d2.results[0]; }
+      }
+      if (!movie) return IC[k] = null;
+      const rv = await _tmdbFetch(`https://api.themoviedb.org/3/movie/${movie.id}/videos?api_key=${TK}`);
+      if (!rv.ok) return null;
+      const dv = await rv.json();
+      const vids = dv.results || [];
+      // Preferisci trailer ufficiali YouTube, poi qualsiasi trailer, poi teaser
+      const v = vids.find(x=>x.site==='YouTube'&&x.type==='Trailer'&&x.official)
+             || vids.find(x=>x.site==='YouTube'&&x.type==='Trailer')
+             || vids.find(x=>x.site==='YouTube'&&x.type==='Teaser');
+      return IC[k] = v ? v.key : null;
+    } catch { return null; }
+  });
+}
+
 async function getPersonImg(pid, sz, name) {
   const k = `person_${name||pid}`;
   if (IC[k] !== undefined) return IC[k];
@@ -1980,6 +2038,7 @@ async function showScene(id, pushState=true){
     }
   });
   const imgUrl=await searchMovieImg(s.film,s.year,'w780');
+  const trailerKey=await getMovieTrailer(s.film,s.year);
   const slinks=(STREAMING[s.id]||[]).map(n=>`<a class="stream-btn" href="${SU[n]||'#'}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
   const kpills=(s.kw||[]).filter(k=>KW[k]).map(k=>`<span class="kw-pill" onclick="openGraphKw('${k}')"><span class="kw-pill-text">${KW[k].label}</span></span>`).join('');
   // Sempre ricerca (mai ID diretto: gli ID specifici marciscono quando i video vengono rimossi)
@@ -1990,7 +2049,20 @@ async function showScene(id, pushState=true){
   const googleUrl = `https://www.google.com/search?q=${sceneQuery}&tbm=vid`;
   const vimeoUrl = `https://vimeo.com/search?q=${filmQuery}`;
 
-  const videoHtml = `<div class="video-section">
+  const videoHtml = trailerKey ? `<div class="video-section">
+    <div class="video-head">
+      <span class="video-label">▶ Trailer ufficiale</span>
+      <span class="video-source-tag">YouTube</span>
+    </div>
+    <div class="video-embed-wrap">
+      <iframe src="https://www.youtube-nocookie.com/embed/${trailerKey}?rel=0" title="Trailer — ${s.film}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="video-alt-row">
+      <span class="video-alt-label">Cerchi esattamente questa scena?</span>
+      <a class="video-alt-link" href="${ytSceneUrl}" target="_blank" rel="noopener">Cerca la scena su YouTube ↗</a>
+      <a class="video-alt-link" href="${googleUrl}" target="_blank" rel="noopener">Google Video ↗</a>
+    </div>
+  </div>` : `<div class="video-section">
     <div class="video-head">
       <span class="video-label">▶ Guarda la scena</span>
       <span class="video-source-tag">Ricerca esterna</span>
@@ -2057,6 +2129,29 @@ async function showScene(id, pushState=true){
       </div>
       <div class="kw-pills">${kpills}</div>
     </div>`:''}
+    ${(()=>{
+      const related = getRelatedScenes(s, 4);
+      if (!related.length) return '';
+      return `<div class="related-block">
+        <div class="related-head">
+          <span class="related-title">Se ti è piaciuta questa scena</span>
+          <span class="related-sub">— altre analisi con affinità visiva o dello stesso autore</span>
+        </div>
+        <div class="related-grid">${related.map(rs => `
+          <div class="related-card" onclick="showScene(${rs.id})">
+            <div class="related-thumb">
+              <div class="related-thumb-ph" id="rp_${s.id}_${rs.id}"><span class="sc-ph-num">${String(rs.id).padStart(2,'0')}</span></div>
+              <img id="ri_${s.id}_${rs.id}" src="" alt="${rs.film}" style="display:none">
+              <div class="sc-overlay"></div>
+            </div>
+            <div class="related-card-body">
+              <div class="related-card-director">${rs.director.toUpperCase()}</div>
+              <div class="related-card-title">${rs.film}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    })()}
     <div class="dir-cta-bar">
       <div>
         <div class="dir-cta-text-label">Altre scene di ${s.director.split(' ').pop()}</div>
@@ -2074,6 +2169,8 @@ async function showScene(id, pushState=true){
   showView('scene');
   window.scrollTo({top:0,behavior:'smooth'});
   if (typeof gtag === 'function') gtag('event','view_scene',{scene_name:s.film,director:s.director});
+  // Carica immagini scene correlate
+  getRelatedScenes(s, 4).forEach(rs => loadSceneImg(`ri_${s.id}_${rs.id}`, `rp_${s.id}_${rs.id}`, rs.film, rs.year, 'w342'));
 }
 
 function openGraphKw(kw){nav('map');setTimeout(()=>openPanel(kw,'keyword'),400);}
@@ -3531,6 +3628,7 @@ function showVideoFallback(sceneId, film, scene, playerEl, searchEl, statusEl) {
 </footer>
 </body>
 </html>
+
 
 
 
