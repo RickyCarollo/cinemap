@@ -1968,6 +1968,41 @@ footer{padding-top:3.5rem}
   .read-progress{animation:none}
   .scene-card:hover img,.dir-card:hover img{transform:none}
 }
+
+/* ===== V8 registi / mappa / passaporto ===== */
+.dir-tools,.map-tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:0 clamp(1.2rem,4vw,3.5rem) 1.6rem}
+.dir-tools input,.dir-tools select,.map-tools input,.map-tools select{background:#11100e;color:var(--cream);border:1px solid var(--border2);border-radius:999px;padding:.75rem 1rem;font:500 .95rem Archivo,sans-serif;min-height:44px}
+.dir-tools input,.map-tools input{flex:1 1 240px}
+.directors-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.dir-card{border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#171410,#0c0b09);border:1px solid rgba(210,154,58,.18);cursor:pointer;transition:.35s}
+.dir-card:hover,.dir-card:focus-visible{transform:translateY(-4px);border-color:rgba(210,154,58,.55);outline:none}
+.dir-img-wrap{aspect-ratio:4/3}.dir-name{font-family:Fraunces,Georgia,serif;font-size:1.7rem;line-height:1.05}
+.dir-signature{color:var(--gold);font-style:italic;font-family:Fraunces,Georgia,serif;margin:.5rem 0}
+.dir-meta-line{display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted3);font-size:.85rem;border-top:1px solid rgba(255,255,255,.08);padding-top:.7rem;margin-top:.8rem}
+.dd-hero-name{font-family:Fraunces,Georgia,serif!important;font-size:clamp(3rem,7vw,6.5rem)!important;line-height:.95}
+.dd-stats{display:flex;flex-wrap:wrap;gap:2rem;margin:1.5rem clamp(1.2rem,4vw,3.5rem);padding:1.2rem 0;border-block:1px solid rgba(210,154,58,.25)}
+.dd-stats strong{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--gold)} .dd-stats span{color:var(--muted3);font-size:.85rem}
+.dd-journey{margin:2rem clamp(1.2rem,4vw,3.5rem)} .dd-journey h2,.dd-related h2{font-family:Fraunces,serif;font-size:2.2rem}
+.dd-journey ol{list-style:none;padding:0}.dd-journey li{display:grid;grid-template-columns:70px 1fr auto;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+.dd-journey .yr{color:var(--gold);font-family:Fraunces,serif;font-size:1.3rem}.dd-related{margin:2rem clamp(1.2rem,4vw,3.5rem)}
+.chip-btn{border:1px solid rgba(210,154,58,.45);background:transparent;color:var(--cream);border-radius:999px;padding:.55rem .9rem;cursor:pointer;min-height:40px}
+.chip-btn[aria-pressed="true"]{background:var(--gold);color:#111}
+.map-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:0 clamp(1.2rem,4vw,3.5rem) 1.5rem}
+.map-guide article{border-top:2px solid var(--gold);padding-top:.8rem}.map-guide h3{font-family:Fraunces,serif;font-size:1.35rem;margin:.2rem 0}
+.map-guide p,.map-list p{color:var(--muted3);line-height:1.6}.graph-section{padding-inline:clamp(1.2rem,4vw,3.5rem)}
+.graph-legend{border-radius:14px}.map-list{margin:2rem 0}.map-list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.map-list-card{text-align:left;background:#12110e;color:var(--cream);border:1px solid rgba(210,154,58,.2);border-radius:16px;padding:1.1rem;cursor:pointer}
+.map-list-card h3{font-family:Fraunces,serif;font-size:1.4rem;margin:.2rem 0}.map-list-card:hover{border-color:var(--gold)}
+.save-btn{position:absolute;top:.7rem;left:.7rem;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,232,216,.5);background:rgba(8,8,8,.72);color:var(--cream);font-size:1.1rem;cursor:pointer}
+.save-btn[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+.passport-explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin:1.5rem 0}
+.passport-explain article{border-top:2px solid var(--gold);padding-top:.8rem}.passport-explain h3{font-family:Fraunces,serif}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+.collection-card{border:1px solid rgba(210,154,58,.25);border-radius:16px;padding:1rem;background:#12110e}
+.collection-card h3{font-family:Fraunces,serif;margin:.3rem 0}.empty-state{border:1px dashed rgba(210,154,58,.4);border-radius:16px;padding:1.4rem;color:var(--muted3)}
+.account-soon{margin-top:2rem;border-top:1px solid rgba(210,154,58,.3);padding-top:1.5rem}
+@media(max-width:640px){.dd-journey li{grid-template-columns:52px 1fr}.dd-journey li span:last-child{display:none}.graph-container{height:460px}}
+@media(prefers-reduced-motion:reduce){.dir-card{transition:none}.dir-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -2122,9 +2157,11 @@ footer{padding-top:3.5rem}
     <div class="hero-bg-num" style="font-size:min(20vw,14rem)">20</div>
     <div class="hero-eyebrow">Auteurs mappati nel database</div>
     <h1 style="font-size:clamp(3rem,6vw,5.5rem)">I <em>Registi</em></h1>
-    <p class="hero-desc" style="margin-top:1.2rem">Clicca su un auteur per filtrare le sue scene</p>
+    <p class="hero-desc" style="margin-top:1.2rem">Ritratti d’autore: la firma visiva, le ossessioni e il percorso tra le scene in archivio.</p>
   </div>
   <div class="sec-head"><span class="sec-label">Auteurs</span><div class="sec-line"></div><span class="sec-count" id="directors-count">50 registi — 93 scene analizzate</span></div>
+  <div class="dir-tools"><label class="sr-only" for="dir-search">Cerca un regista</label><input id="dir-search" type="search" placeholder="Cerca un regista o un’ossessione…" oninput="renderDirectors()">
+  <label class="sr-only" for="dir-sort">Ordina registi</label><select id="dir-sort" onchange="renderDirectors()"><option value="scenes">Più scene in archivio</option><option value="az">Nome A–Z</option><option value="recent">Scena più recente</option><option value="oldest">Scena più antica</option></select></div>
   <div class="directors-grid" id="dir-grid"></div>
 </div>
 <div class="view" id="view-map">
@@ -2137,11 +2174,19 @@ footer{padding-top:3.5rem}
   </div>
   <div class="sec-head"><span class="sec-label">Grafo interattivo</span><div class="sec-line"></div><span class="sec-count">Drag • Click • Esplora</span></div>
   <div class="graph-section">
-    <p class="graph-intro">I grandi autori non scelgono le loro ossessioni — le subiscono. Ogni nodo dorato è un regista, ogni nodo cerchiato è un'ossessione visiva. <strong style="color:var(--cream)">Clicca un nodo</strong> per vedere connessioni e scene correlate.</p>
+    <p class="graph-intro">I grandi autori non scelgono le loro ossessioni — le subiscono. Questa mappa mostra quali immagini ritornano da un regista all’altro.</p>
+    <div class="map-guide" aria-label="Come leggere la mappa">
+      <article><span>1</span><h3>Scegli un punto di partenza</h3><p>Un regista oppure un’ossessione visiva, per esempio il sogno o il colore rosso.</p></article>
+      <article><span>2</span><h3>Segui le linee</h3><p>Le connessioni evidenziate mostrano chi condivide quella firma visiva; il resto si attenua.</p></article>
+      <article><span>3</span><h3>Apri una scena</h3><p>Nel pannello trovi registi collegati e analisi da leggere. Da lì il percorso continua.</p></article>
+    </div>
+    <div class="map-tools"><label class="sr-only" for="map-search">Cerca nella mappa</label><input id="map-search" list="map-options" placeholder="Cerca regista o ossessione…" onchange="mapSearchSelect(this.value)"><datalist id="map-options"></datalist>
+    <button class="chip-btn" type="button" onclick="graphZoom(1.25)">Zoom +</button><button class="chip-btn" type="button" onclick="graphZoom(.8)">Zoom −</button><button class="chip-btn" type="button" onclick="graphReset()">Reimposta vista</button></div>
     <div class="graph-container" id="graph-container"></div>
     <div class="graph-legend">
       <div class="gl-item"><div class="gl-dot director"></div><span class="gl-text">Regista</span></div>
-      <div class="gl-item"><div class="gl-dot keyword"></div><span class="gl-text">Ossessione visiva</span></div>
+      <div class="gl-item"><div class="gl-dot keyword"></div><span class="gl-text">Ossessione visiva (anello tratteggiato)</span></div>
+      <div class="gl-item"><span class="gl-text">— linea = connessione tra regista e ossessione · nodo più grande = più connessioni</span></div>
     </div>
     <div class="graph-panel" id="graph-panel">
       <div class="gp-head">
@@ -2155,8 +2200,8 @@ footer{padding-top:3.5rem}
         <div class="gp-scenes" id="gp-scenes"></div>
       </div>
     </div>
+    <section class="map-list" aria-labelledby="map-list-title"><h2 id="map-list-title" style="font-family:Fraunces,serif;font-size:2rem">Preferisci un elenco?</h2><p>La stessa mappa, senza grafo: scegli un’ossessione e vedi subito registi e scene collegate.</p><div class="map-list-grid" id="map-list-grid"></div></section>
   </div>
-</div>
 </div>
 <div class="graph-tooltip" id="gtip"><div class="gt-label" id="gtl"></div><div class="gt-name" id="gtn"></div><div class="gt-sub" id="gts"></div></div>
 
@@ -2449,11 +2494,11 @@ function quizSubmit(){
 /* ── V6: passaporto locale e condivisione quiz ── */
 const CLUB_FILM={title:'Manchester by the Sea',note:'Film pilota del Cineclub: ognuno lo guarda quando può, sulla propria piattaforma, entro la finestra indicata sotto. La discussione si apre solo per chi lo ha finito.'};
 const PASSPORT_KEY='cinemap-passport-v1';
-function passportDefault(){return {scenes:[],directors:[],clusters:[],quizCompleted:0,quizDailyDates:[],best:0,streak:0,updatedAt:null};}
+function passportDefault(){return {scenes:[],directors:[],clusters:[],savedScenes:[],interests:[],quizCompleted:0,quizDailyDates:[],best:0,streak:0,updatedAt:null};}
 function passportLoad(){
   let data=passportDefault();
   try{data={...data,...JSON.parse(localStorage.getItem(PASSPORT_KEY)||'{}')};}catch(e){}
-  ['scenes','directors','clusters','quizDailyDates'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[];});
+  ['scenes','directors','clusters','savedScenes','interests','quizDailyDates'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[];});
   const quiz=quizStorage();
   data.best=Math.max(Number(data.best)||0,Number(quiz.best)||0);
   data.streak=Math.max(Number(data.streak)||0,Number(quiz.streak)||0);
@@ -2509,14 +2554,27 @@ function passportSummaryHtml(data){
     '<div class="passport-stamps" aria-label="Timbri del passaporto">'+badges.map(b=>'<span class="passport-stamp'+(b.earned?'':' locked')+'" title="'+escapeHtml(b.hint)+'">'+(b.earned?'✦ ':'○ ')+escapeHtml(b.label)+'</span>').join('')+'</div>'+
     (clusterLabels.length?'<p class="passport-note">Ossessioni incontrate:</p><div class="passport-clusters">'+clusterLabels.map(c=>'<span class="passport-cluster">'+escapeHtml(c)+'</span>').join('')+'</div>':'<p class="passport-note">Apri la prima scena: il passaporto inizierà a raccogliere registi e ossessioni visive.</p>');
 }
+function isSceneSaved(id){return passportLoad().savedScenes.includes(id);}
+function toggleSavedScene(event,id){if(event){event.stopPropagation();event.preventDefault();}const data=passportLoad();const i=data.savedScenes.indexOf(id);if(i>=0)data.savedScenes.splice(i,1);else data.savedScenes.push(id);passportSave(data);document.querySelectorAll('[data-save-scene="'+id+'"]').forEach(b=>{const on=data.savedScenes.includes(id);b.setAttribute('aria-pressed',on);b.textContent=on?'◆':'◇';b.title=on?'Rimuovi dalla collezione':'Salva nella collezione';});}
+function toggleInterest(key){const data=passportLoad();const i=data.interests.indexOf(key);if(i>=0)data.interests.splice(i,1);else data.interests.push(key);passportSave(data);document.querySelectorAll('[data-interest="'+key+'"]').forEach(b=>{const on=data.interests.includes(key);b.setAttribute('aria-pressed',on);b.textContent=(on?'Segui: ':'Segui ')+((typeof KW!=='undefined'&&KW[key])?KW[key].label:key);});}
+function saveButtonHtml(id){const on=isSceneSaved(id);return '<button type="button" class="save-btn" data-save-scene="'+id+'" aria-pressed="'+on+'" aria-label="'+(on?'Rimuovi dalla collezione':'Salva nella collezione')+'" title="'+(on?'Rimuovi dalla collezione':'Salva nella collezione')+'" onclick="toggleSavedScene(event,'+id+')">'+(on?'◆':'◇')+'</button>';}
+function passportCollectionHtml(data){
+ const saved=data.savedScenes.map(id=>SCENES.find(s=>s.id===id)).filter(Boolean);
+ const interests=data.interests.filter(k=>typeof KW!=='undefined'&&KW[k]);
+ let h='<h3 style="font-family:Fraunces,serif">Scene salvate ('+saved.length+')</h3>';
+ h+=saved.length?'<div class="collection-grid">'+saved.map(s=>'<article class="collection-card"><div>'+escapeHtml(s.director)+' · '+s.year+'</div><h3>'+escapeHtml(s.film)+'</h3><p>'+escapeHtml(s.scene)+'</p><button class="chip-btn" onclick="showScene('+s.id+')">Leggi l’analisi</button> <button class="chip-btn" onclick="toggleSavedScene(event,'+s.id+')">Rimuovi</button></article>').join('')+'</div>':'<div class="empty-state">Non hai ancora salvato scene. Apri l’archivio e tocca il segnalibro ◇ su una card: la ritroverai qui, pronta da rileggere o condividere. <button class="chip-btn" onclick="nav(\'home\')">Esplora le scene</button></div>';
+ h+='<h3 style="font-family:Fraunces,serif">Ossessioni che segui ('+interests.length+')</h3>';
+ h+=interests.length?'<div class="passport-clusters">'+interests.map(k=>'<button class="chip-btn" data-interest="'+k+'" aria-pressed="true" onclick="toggleInterest(\''+k+'\')">Segui: '+escapeHtml(KW[k].label)+'</button>').join('')+'</div>':'<div class="empty-state">Nessuna ossessione seguita. Dalla Mappa o da una scena puoi seguire, per esempio, il sogno, il doppio o il colore rosso. <button class="chip-btn" onclick="nav(\'map\')">Apri la mappa</button></div>';
+ return h;
+}
 function passportRender(){
   const data=passportLoad();const html=passportSummaryHtml(data);
-  ['passport-home-summary','passport-summary'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+  ['passport-home-summary','passport-summary'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});const col=document.getElementById('passport-collection');if(col)col.innerHTML=passportCollectionHtml(data);
 }
 function passportReset(){
   if(!confirm('Azzerare il passaporto salvato su questo dispositivo?'))return;
   try{localStorage.removeItem(PASSPORT_KEY);}catch(e){}
-  passportRender();
+  passportRender();document.querySelectorAll('[data-save-scene]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='◇';});
 }
 function quizShareText(){
   const saved=quizStorage();const score=quizState?quizState.score:0;
@@ -3095,7 +3153,7 @@ function renderScenes(filter){
       <div class="sc-thumb">
         <div class="sc-thumb-ph" id="sph_${s.id}"><span class="sc-ph-num">FRAME ${String(s.id).padStart(3,'0')} · ARCHIVIO</span><span class="sc-ph-title">${s.film}</span><span class="sc-ph-dir">${s.director} · ${s.year}</span></div>
         <img id="si_${s.id}" src="" alt="Locandina di ${s.film}" style="display:none">
-        <div class="sc-overlay"></div>
+        <div class="sc-overlay"></div>${saveButtonHtml(s.id)}
         <div class="sc-ratio">${s.ratio}</div>
         <div class="sc-year">${s.year}</div>
         <button class="sc-compare-btn${(window.compareList||[]).includes(s.id)?' selected':''}" onclick="toggleCompare(event,${s.id})">${(window.compareList||[]).includes(s.id)?'✓ Selezionata':'+ Confronta'}</button>
@@ -3128,7 +3186,7 @@ function showDirectorPage(dirId){
   const filmsParsed = info ? info.films.map(parseFilm) : [];
   const yearsParts = info ? info.years.split('—').map(y=>y.trim()) : [];
 
-  const infoSection = info ? `
+  const infoSection = !info ? `<div class="dd-info-section"><div class="dd-info-quote"><div class="dd-info-quote-text">Nell’archivio, ${d.name} si riconosce attraverso ${scenes.length} ${scenes.length===1?'scena':'scene'} e le ossessioni che le attraversano.</div></div><p class="dd-info-bio">Non abbiamo ancora una biografia editoriale completa per questo autore: preferiamo non inventarla. Il ritratto qui sotto nasce dai dati reali delle scene presenti — anni, film e temi ricorrenti.</p></div>` : `
     <div class="dd-info-section">
       <div class="dd-info-quote">
         <div class="dd-info-quote-text">${d.obs[0]||''} — la prima ossessione di un cinema che ${d.obs.length>1?('si riconosce anche in '+d.obs.slice(1).join(', ').toLowerCase()):'attraversa tutta la sua filmografia'}.</div>
@@ -3158,7 +3216,7 @@ function showDirectorPage(dirId){
           </div>
         </div>
       </div>
-    </div>` : '';
+    </div>`;
 
   content.innerHTML=`
     <button class="dd-back" onclick="nav('directors')">← Tutti i registi</button>
@@ -3175,6 +3233,11 @@ function showDirectorPage(dirId){
       </div>
     </div>
     ${infoSection}
+    <div class="dd-stats"><div><strong>${scenes.length}</strong><span>scene in archivio</span></div><div><strong>${scenes.length?Math.min(...scenes.map(x=>x.year))+'–'+Math.max(...scenes.map(x=>x.year)):'—'}</strong><span>arco delle scene presenti</span></div><div><strong>${directorClusters(d.id).length}</strong><span>ossessioni visive</span></div><div><strong>${info?info.years:'Nell’archivio'}</strong><span>anni / presenza</span></div></div>
+    <section class="dd-journey"><h2>Il percorso in archivio</h2><p style="color:var(--muted3)">Le scene presenti, in ordine cronologico: un modo per vedere come la sua firma cambia nel tempo.</p><ol>${[...scenes].sort((a,b)=>a.year-b.year).map(x=>`<li tabindex="0" onclick="showScene(${x.id})" onkeydown="if(event.key==='Enter')showScene(${x.id})"><span class="yr">${x.year}</span><span><strong style="font-family:Fraunces,serif;font-size:1.25rem">${x.film}</strong><br><span style="color:var(--muted3)">${x.scene}</span></span><span>Leggi →</span></li>`).join('')}</ol></section>
+    <section class="dd-related"><h2>La sua firma, da seguire</h2><p style="color:var(--muted3)">Segui un’ossessione nel Passaporto oppure continua con registi che la condividono.</p><div style="display:flex;flex-wrap:wrap;gap:.6rem">${directorClusters(d.id).map(k=>`<button class="chip-btn" data-interest="${k}" aria-pressed="${passportLoad().interests.includes(k)}" onclick="toggleInterest('${k}')">${passportLoad().interests.includes(k)?'Segui: ':'Segui '}${KW[k]?KW[k].label:k}</button>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">${allDirectors().filter(o=>o.id!==d.id&&directorClusters(o.id).some(k=>directorClusters(d.id).includes(k))).slice(0,6).map(o=>`<button class="chip-btn" onclick="showDirectorPage('${o.id}')">${o.name} →</button>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem"><button class="btn-gold" onclick="nav('quiz')">Riconosci il suo frame?</button><button class="btn-outline" onclick="nav('cineclub')">Parlane nel Cineclub</button><button class="btn-outline" onclick="nav('passaporto')">Il tuo passaporto</button></div></section>
     <div class="dd-scenes-head">${scenes.length} scene in archivio</div>
     <div class="dd-grid">${scenes.map((s,i)=>`
       <div class="scene-card" onclick="showScene(${s.id})">
@@ -3201,32 +3264,27 @@ function showDirectorPage(dirId){
   showView('director-detail');
 }
 
+function directorScenes(id){return SCENES.filter(s=>s.did===id).sort((a,b)=>a.year-b.year);}
+function directorClusters(id){return [...new Set(directorScenes(id).flatMap(s=>s.kw||[]))];}
 function renderDirectors(){
-  document.getElementById('dir-grid').innerHTML=allDirectors().map((d,i)=>{
-    const n=SCENES.filter(s=>s.did===d.id).length;
-    const grad=GRADS[i%GRADS.length];
-    return`<div class="dir-card" onclick="showDirectorPage('${d.id}')">
-      <div class="dir-img-wrap">
-        <div class="dir-ph" id="dph_${d.id}">
-          <div class="dir-ph-bg" style="background:${grad}"></div>
-          <span class="dir-ph-letter">${d.name.charAt(0)}</span>
-          <span class="dir-ph-nation">${d.origin}</span>
-        </div>
-        <img class="dir-img" id="di_${d.id}" src="" alt="Ritratto di ${d.name}"
-          onerror="this.style.display='none';document.getElementById('dph_${d.id}').style.display='flex'"
-          onload="document.getElementById('dph_${d.id}').style.display='none';this.style.display='block'">
-        <div class="dir-img-overlay"></div>
-        <div class="dir-scene-count">${n} scene</div>
-      </div>
-      <div class="dir-body">
-        <div class="dir-name">${d.name}</div>
-        <div class="dir-origin">${d.origin}</div>
-        ${d.bio?`<div class="dir-bio">${d.bio}</div>`:''}
-        ${d.obs.slice(0,3).map(o=>`<div class="dir-obs">${o}</div>`).join('')}
-      </div>
-    </div>`;
-  }).join('');
-  allDirectors().forEach(d=>{if(d.pid)loadImg(`di_${d.id}`,`dph_${d.id}`,'person',d.pid,'w185',d.name);else showInitials(document.getElementById(`dph_${d.id}`),d.name);});
+  const q=(document.getElementById('dir-search')?.value||'').toLowerCase().trim();
+  const sort=document.getElementById('dir-sort')?.value||'scenes';
+  let list=allDirectors().map(d=>({d,scenes:directorScenes(d.id),clusters:directorClusters(d.id)}));
+  if(q)list=list.filter(x=>(x.d.name+' '+(x.d.obs||[]).join(' ')+' '+x.clusters.map(k=>KW[k]?.label||k).join(' ')).toLowerCase().includes(q));
+  list.sort((a,b)=>sort==='az'?a.d.name.localeCompare(b.d.name,'it'):sort==='recent'?((b.scenes.at(-1)?.year||0)-(a.scenes.at(-1)?.year||0)):sort==='oldest'?((a.scenes[0]?.year||9999)-(b.scenes[0]?.year||9999)):(b.scenes.length-a.scenes.length||a.d.name.localeCompare(b.d.name,'it')));
+  const grid=document.getElementById('dir-grid');if(!grid)return;
+  grid.innerHTML=list.length?list.map(({d,scenes,clusters},i)=>{
+    const grad=GRADS[i%GRADS.length];const years=scenes.length?scenes[0].year+'–'+scenes.at(-1).year:'In archivio';
+    const signature=(d.obs&&d.obs[0])||clusters.map(k=>KW[k]?.label).filter(Boolean)[0]||'Una firma da scoprire nelle scene';
+    return`<article class="dir-card" tabindex="0" role="button" aria-label="Apri il ritratto di ${escapeHtml(d.name)}" onclick="showDirectorPage('${d.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDirectorPage('${d.id}')}">
+      <div class="dir-img-wrap"><div class="dir-ph" id="dph_${d.id}"><div class="dir-ph-bg" style="background:${grad}"></div><span class="dir-ph-letter">${escapeHtml(d.name.charAt(0))}</span><span class="dir-ph-nation">${escapeHtml(d.origin||'In archivio')}</span></div>
+      <img class="dir-img" id="di_${d.id}" src="" alt="Ritratto di ${escapeHtml(d.name)}" loading="lazy" onerror="this.style.display='none';document.getElementById('dph_${d.id}').style.display='flex'" onload="document.getElementById('dph_${d.id}').style.display='none';this.style.display='block'">
+      <div class="dir-img-overlay"></div><div class="dir-scene-count">${scenes.length} ${scenes.length===1?'scena':'scene'}</div></div>
+      <div class="dir-body"><div class="dir-name">${escapeHtml(d.name)}</div><div class="dir-signature">“${escapeHtml(signature)}”</div>
+      ${d.bio?`<div class="dir-bio">${escapeHtml(d.bio)}</div>`:`<div class="dir-bio">Nell’archivio attraverso ${scenes.length} ${scenes.length===1?'scena':'scene'}: ${clusters.map(k=>KW[k]?.label||k).slice(0,3).join(', ')||'temi da esplorare'}.</div>`}
+      <div class="dir-meta-line"><span>${years}</span><span>${clusters.length} ossessioni</span><span>${escapeHtml(d.origin||'In archivio')}</span></div></div></article>`;
+  }).join(''):'<div class="empty-state">Nessun regista corrisponde alla ricerca. Prova con un nome o con un’ossessione, per esempio “sogno”.</div>';
+  list.forEach(({d})=>{if(d.pid)loadImg(`di_${d.id}`,`dph_${d.id}`,'person',d.pid,'w342',d.name);else showInitials(document.getElementById(`dph_${d.id}`),d.name);});
 }
 
 // ── SHOW SCENE DETAIL ──
@@ -3438,6 +3496,7 @@ async function showScene(id, pushState=true){
         <div class="scene-finale-actions">
           <button class="btn-gold" onclick="nav('quiz')">Indovina il frame di oggi</button>
           <button class="btn-outline" onclick="nav('cineclub')">Parlane nel Cineclub</button>
+          <button class="btn-outline" data-save-scene="${s.id}" aria-pressed="${isSceneSaved(s.id)}" onclick="toggleSavedScene(event,${s.id})">${isSceneSaved(s.id)?'◆ Nella tua collezione':'◇ Salva questa scena'}</button>
           <button class="btn-outline" onclick="nav('passaporto')">Il tuo passaporto</button>
           <button class="scene-hero-link" onclick="showDirectorPage('${s.did}')">Altre scene di ${s.director.split(' ').pop()} →</button>
         </div>
@@ -3492,10 +3551,10 @@ function buildGraph(){
     .force('forceY',d3.forceY(H/2).strength(0.04))
     .force('forceX',d3.forceX(W/2).strength(0.01))
     .force('collision',d3.forceCollide().radius(d=>d.type==='director'?dirRadius:kwRadius));
-  const link=svg.append('g').selectAll('line').data(links).enter().append('line')
+  const root=svg.append('g').attr('class','graph-root');const link=root.append('g').selectAll('line').data(links).enter().append('line')
     .attr('stroke','rgba(210,154,58,.13)').attr('stroke-width',.8).attr('stroke-dasharray','3 3').attr('stroke-opacity',0);
   link.transition().duration(1600).delay((_,i)=>i*25).attr('stroke-opacity',1);
-  const node=svg.append('g').selectAll('g').data(nodes).enter().append('g')
+  const node=root.append('g').selectAll('g').data(nodes).enter().append('g')
     .attr('cursor','pointer')
     .call(d3.drag()
       .filter(e=>!e.ctrlKey && !e.button)
@@ -3506,11 +3565,11 @@ function buildGraph(){
     .on('mouseenter',(e,d)=>{showTip(e,d);d3.select(e.currentTarget).select('circle').transition().duration(180).attr('r',(d.type==='director'?28:24)*scaleFactor).attr('fill',d.type==='director'?'rgba(210,154,58,.22)':'rgba(210,154,58,.1)').attr('stroke','rgba(210,154,58,.9)').attr('filter','url(#gf2)');})
     .on('mousemove',e=>moveTip(e))
     .on('mouseleave',(e,d)=>{hideTip();d3.select(e.currentTarget).select('circle').transition().duration(180).attr('r',(d.type==='director'?22:18)*scaleFactor).attr('fill',d.type==='director'?'rgba(210,154,58,.12)':'rgba(210,154,58,.04)').attr('stroke',d.type==='director'?'rgba(210,154,58,.55)':'rgba(210,154,58,.3)').attr('filter',d.type==='director'?'url(#gf)':null);});
-  node.filter(d=>d.type==='director').append('circle').attr('r',22*scaleFactor).attr('fill','rgba(210,154,58,.12)').attr('stroke','rgba(210,154,58,.55)').attr('stroke-width',1).attr('filter','url(#gf)');
+  node.attr('data-node-id',d=>d.type==='keyword'?'kw_'+d.key:d.id);node.filter(d=>d.type==='director').append('circle').attr('r',d=>(18+Math.min(14,links.filter(l=>l.source===d.id||l.target===d.id).length*2))*scaleFactor).attr('fill','rgba(210,154,58,.12)').attr('stroke','rgba(210,154,58,.55)').attr('stroke-width',1).attr('filter','url(#gf)');
   node.filter(d=>d.type==='director').append('text').attr('text-anchor','middle').attr('dy','.38em').attr('fill','#d29a3a').attr('font-family','Fraunces,Georgia,serif').attr('font-size',13*scaleFactor).text(d=>d.name.split(' ').map(n=>n[0]).join('').substring(0,3));
-  node.filter(d=>d.type==='director').append('text').attr('text-anchor','middle').attr('dy',(40*scaleFactor)+'px').attr('fill','rgba(240,232,216,.6)').attr('font-family','IBM Plex Mono,monospace').attr('font-size',7.5*scaleFactor).text(d=>d.name.split(' ').pop());
+  node.filter(d=>d.type==='director').append('text').attr('text-anchor','middle').attr('dy',(40*scaleFactor)+'px').attr('fill','rgba(240,232,216,.6)').attr('font-family','IBM Plex Mono,monospace').attr('font-size',Math.max(9,10*scaleFactor)).attr('font-family','Archivo,sans-serif').text(d=>d.name.split(' ').pop());
   node.filter(d=>d.type==='keyword').append('circle').attr('r',18*scaleFactor).attr('fill','rgba(210,154,58,.04)').attr('stroke','rgba(210,154,58,.3)').attr('stroke-width',.8).attr('stroke-dasharray','4 2');
-  node.filter(d=>d.type==='keyword').append('text').attr('text-anchor','middle').attr('dy','.35em').attr('fill','rgba(210,154,58,.7)').attr('font-family','IBM Plex Mono,monospace').attr('font-size',Math.max(5.5,6.5*scaleFactor)).text(d=>d.name.substring(0,9).toUpperCase());
+  node.filter(d=>d.type==='keyword').append('text').attr('text-anchor','middle').attr('dy','.35em').attr('fill','rgba(210,154,58,.7)').attr('font-family','IBM Plex Mono,monospace').attr('font-size',Math.max(5.5,6.5*scaleFactor)).attr('font-family','Archivo,sans-serif').text(d=>d.name);
   node.attr('opacity',0).transition().duration(900).delay((_,i)=>i*50).attr('opacity',1);
   sim.on('tick',()=>{
     link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
@@ -3529,13 +3588,14 @@ function moveTip(e){const t=document.getElementById('gtip');t.style.left=(e.clie
 function hideTip(){document.getElementById('gtip').style.opacity='0';}
 
 function openPanel(id,type){
-  const p=document.getElementById('graph-panel');p.classList.add('show');
+  if(typeof renderMapList==='function')renderMapList();
+  const p=document.getElementById('graph-panel');p.classList.add('show');graphFocus(id,type);
   if(type==='keyword'){
     const kw=KW[id];if(!kw)return;
     document.getElementById('gp-title').textContent=kw.label;
     document.getElementById('gp-sub').textContent=`${kw.dirs.length} registi condividono questa ossessione`;
     document.getElementById('gp-desc').textContent=kw.desc;
-    document.getElementById('gp-con-label').textContent='Registi collegati';
+    document.getElementById('gp-con-label').innerHTML='Registi collegati &nbsp;<button class="chip-btn" data-interest="'+id+'" aria-pressed="'+passportLoad().interests.includes(id)+'" onclick="toggleInterest(\''+id+'\')">'+(passportLoad().interests.includes(id)?'Segui: ':'Segui ')+kw.label+'</button>';
     document.getElementById('gp-chips').innerHTML=kw.dirs.map(did=>{const d=DIRS.find(x=>x.id===did);return d?`<span class="gp-chip" onclick="filterByDir('${d.id}')">${d.name}</span>`:''}).join('');
     document.getElementById('gp-scenes').innerHTML=SCENES.filter(s=>s.kw&&s.kw.includes(id)).map(s=>`<div class="gp-scene" onclick="showScene(${s.id})"><div class="gp-s-film">${s.director.split(' ').pop()} · ${s.year}</div><div class="gp-s-name">${s.film}</div><div class="gp-s-scene">${s.scene}</div></div>`).join('');
   }else{
@@ -3551,7 +3611,24 @@ function openPanel(id,type){
   }
   p.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function closePanel(){document.getElementById('graph-panel').classList.remove('show');}
+function closePanel(){document.getElementById('graph-panel').classList.remove('show');graphFocus(null);}
+let _graphZoom=null,_graphSvg=null;
+function graphEnsureZoom(){const svgEl=document.querySelector('#graph-container svg');if(!svgEl||typeof d3==='undefined')return null;if(!_graphZoom){_graphSvg=d3.select(svgEl);_graphZoom=d3.zoom().scaleExtent([.55,2.6]).on('zoom',e=>{_graphSvg.select('.graph-root').attr('transform',e.transform);});_graphSvg.call(_graphZoom);}return _graphSvg;}
+function graphZoom(f){const svg=graphEnsureZoom();if(svg)svg.transition().duration(350).call(_graphZoom.scaleBy,f);}
+function graphReset(){const svg=graphEnsureZoom();if(svg)svg.transition().duration(350).call(_graphZoom.transform,d3.zoomIdentity);closePanel();const inp=document.getElementById('map-search');if(inp)inp.value='';}
+function graphFocus(id,type){
+ const nodes=document.querySelectorAll('#graph-container [data-node-id]');const lines=document.querySelectorAll('#graph-container line');
+ if(!id){nodes.forEach(n=>n.style.opacity='1');lines.forEach(l=>{l.style.opacity='1';l.setAttribute('stroke-width','.8');});return;}
+ const focusId=type==='keyword'?'kw_'+id:id;const connected=new Set([focusId]);
+ lines.forEach(l=>{const a=l.__data__?.source?.id||l.__data__?.source,b=l.__data__?.target?.id||l.__data__?.target;const on=a===focusId||b===focusId;if(on){connected.add(a);connected.add(b);}l.style.opacity=on?'1':'.06';l.setAttribute('stroke-width',on?'2':'.8');});
+ nodes.forEach(n=>n.style.opacity=connected.has(n.getAttribute('data-node-id'))?'1':'.16');
+}
+function mapSearchSelect(value){const v=(value||'').trim().toLowerCase();if(!v)return;const kw=Object.entries(KW).find(([k,x])=>x.label.toLowerCase()===v||k===v);if(kw){openPanel(kw[0],'keyword');return;}const d=allDirectors().find(x=>x.name.toLowerCase()===v);if(d)openPanel(d.id,'director');}
+function renderMapList(){
+ const opts=document.getElementById('map-options');if(opts)opts.innerHTML=[...allDirectors().map(d=>'<option value="'+escapeHtml(d.name)+'">'),...Object.values(KW).map(k=>'<option value="'+escapeHtml(k.label)+'">')].join('');
+ const grid=document.getElementById('map-list-grid');if(!grid)return;
+ grid.innerHTML=Object.entries(KW).map(([key,kw])=>{const scenes=SCENES.filter(s=>(s.kw||[]).includes(key));return '<button type="button" class="map-list-card" onclick="openPanel(\''+key+'\',\'keyword\')"><span>'+kw.dirs.length+' registi · '+scenes.length+' scene</span><h3>'+escapeHtml(kw.label)+'</h3><p>'+escapeHtml(kw.desc||'')+'</p><strong>Esplora le connessioni →</strong></button>';}).join('');
+}
 
 // ── NAV ──
 function resetMeta(){
@@ -3587,7 +3664,7 @@ function nav(view, pushState=true){
   if(view==='weekly')setPageMeta('Consiglio della settimana | The Cinemap','Ogni settimana una scena da scoprire e analizzare: il consiglio editoriale automatico di The Cinemap.','/weekly');
   if(view==='passaporto'){setPageMeta('Passaporto cinefilo | The Cinemap','Scene aperte, registi esplorati, quiz e ossessioni visive raccolte sul tuo dispositivo.','/passaporto');if(typeof passportRender==='function')passportRender();}
   showView(view);window.scrollTo({top:0,behavior:'smooth'});
-  if(view==='map')setTimeout(()=>buildGraph(),120);
+  if(view==='map'){renderMapList();setTimeout(()=>{buildGraph();graphEnsureZoom();},120);}
   if(view==='timeline')setTimeout(()=>buildTimeline(),80);
   if(view==='percorsi')renderPercorsi();
   if(view==='weekly')renderWeeklyArchive();
@@ -3659,7 +3736,7 @@ function renderScenesFiltered(list){
       <div class="sc-thumb">
         <div class="sc-thumb-ph" id="sph_${s.id}"><span class="sc-ph-num">${String(i+1).padStart(2,'0')}</span></div>
         <img id="si_${s.id}" src="" alt="Locandina di ${s.film}" style="display:none">
-        <div class="sc-overlay"></div>
+        <div class="sc-overlay"></div>${saveButtonHtml(s.id)}
         <div class="sc-ratio">${s.ratio}</div>
         <div class="sc-year">${s.year}</div>
         <button class="sc-compare-btn" onclick="toggleCompare(event,${s.id})">+ Confronta</button>
@@ -4512,18 +4589,26 @@ const _origNav = nav;
   <div class="feature-hero">
     <div class="feature-eyebrow">Passaporto cinefilo</div>
     <h1>Le scene che<br>hai <em>attraversato</em></h1>
-    <p class="feature-lead">Un registro personale del tuo sguardo: scene, registi, quiz e ossessioni visive. Salvato solo su questo dispositivo, senza account e senza inviare dati.</p>
+    <p class="feature-lead">È la memoria del tuo percorso su The Cinemap: cosa hai guardato, cosa vuoi ritrovare e quali ossessioni visive stai seguendo. Per ora vive solo su questo dispositivo.</p>
   </div>
   <div class="feature-wrap">
     <section class="feature-panel" aria-labelledby="passport-title">
       <h2 id="passport-title">Il tuo passaporto</h2>
+      <div class="passport-explain">
+        <article><h3>Cosa registra</h3><p>Scene aperte, registi esplorati, ossessioni incontrate, quiz completati, miglior punteggio e serie di giorni.</p></article>
+        <article><h3>Perché serve</h3><p>Ti aiuta a riprendere il filo: ritrovi le scene salvate, segui un’ossessione e vedi come cambia il tuo sguardo.</p></article>
+        <article><h3>I timbri</h3><p>Sono piccole tappe, non una gara: prima scena, cinque registi, sette giorni di quiz e altre esplorazioni.</p></article>
+        <article><h3>Privacy, in chiaro</h3><p>Nessun account e nessun invio al server: i dati restano nel browser di questo dispositivo. Se cancelli i dati del sito, ripartono da zero.</p></article>
+      </div>
       <div id="passport-summary"></div>
       <div class="passport-actions">
         <button class="btn-gold" type="button" onclick="nav('quiz')">Fai il quiz di oggi</button>
         <button class="btn-outline" type="button" onclick="nav('home')">Esplora una scena</button>
         <button class="btn-outline" type="button" onclick="passportReset()">Azzera il passaporto</button>
       </div>
-      <p class="passport-note">Privacy: scene aperte, registi esplorati, risultati del quiz e timbri sono conservati nel browser tramite localStorage. Se cambi dispositivo o cancelli i dati del sito, il passaporto riparte da zero.</p>
+      <section aria-labelledby="collection-title"><h2 id="collection-title" style="font-family:Fraunces,serif">La mia collezione</h2><p class="passport-note">Salvata su questo dispositivo finché non ci sarà un account. Tocca il segnalibro su una scena per aggiungerla qui.</p><div id="passport-collection"></div></section>
+      <section class="account-soon" aria-labelledby="account-soon-title"><h2 id="account-soon-title" style="font-family:Fraunces,serif">Presto: un account, se lo desideri</h2><p class="passport-note">Servirebbe a ritrovare collezione, interessi, punteggi e passaporto anche cambiando telefono o computer, e a iscriverti al Cineclub senza reinserire i dati. Non è ancora attivo: se ti interessa, lascia un contatto e ti avviseremo quando sarà pronto.</p>
+      <form class="feature-form" action="https://formspree.io/f/mkoeynpv" method="POST"><input type="hidden" name="tipo" value="Interesse account The Cinemap"><label>La tua email <input type="email" name="email" required autocomplete="email" placeholder="nome@esempio.it"></label><button class="btn-gold" type="submit">Avvisami quando arriva</button></form></section>
     </section>
   </div>
 </div>
