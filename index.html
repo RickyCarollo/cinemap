@@ -37,6 +37,7 @@
 <meta name="twitter:description" content="Analisi frame per frame delle scene più iconiche del cinema d'autore: regia, simbologia, sceneggiatura.">
 <meta name="twitter:image" content="https://media.themoviedb.org/t/p/w1280/zQKnbazscP54i6iKHfdgYdmDsLv.jpg">
 <meta name="twitter:creator" content="@riccardocarollo">
+<script type="application/ld+json" id="website-ld">{"@context":"https://schema.org","@type":"WebSite","name":"The Cinemap","alternateName":"CineMap","url":"https://www.thecinemap.it/","inLanguage":"it-IT","description":"Analisi di scene iconiche del cinema d'autore: regia, simbologia e ossessioni visive.","publisher":{"@type":"Organization","name":"The Cinemap","url":"https://www.thecinemap.it/"},"potentialAction":{"@type":"SearchAction","target":"https://www.thecinemap.it/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -1837,6 +1838,44 @@ footer *{font-family:var(--sans)}
   .scene-card,.dir-card,.percorso-card,.btn-gold,.btn-outline,nav ul li::after,.nav-cta::before{transition:none}
   .scene-card:hover,.dir-card:hover,.percorso-card:hover,.btn-gold:hover,.btn-outline:hover{transform:none}
 }
+
+/* ── V6: rituale, passaporto, condivisione, domanda dopo il film ── */
+.ritual-section,.passport-home{padding:3.4rem 2.8rem;border-top:1px solid var(--border);background:linear-gradient(90deg,rgba(200,169,110,.055),transparent 52%)}
+.ritual-head,.passport-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1.6rem}
+.ritual-head h2,.passport-head h2{font-family:var(--fd);font-size:clamp(2rem,4vw,3.4rem);line-height:1.02;color:var(--cream);font-weight:650}
+.ritual-head h2 em,.passport-head h2 em{color:var(--gold2);font-style:italic}
+.ritual-head p,.passport-head p{max-width:560px;color:var(--muted3);line-height:1.65}
+.ritual-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ritual-step{padding:1.35rem 1.25rem 1.5rem;border-right:1px solid var(--border);min-height:190px;display:flex;flex-direction:column}
+.ritual-step:last-child{border-right:0}
+.ritual-day{color:var(--gold);font-family:var(--sans);font-size:.82rem;font-weight:650;margin-bottom:1.15rem}
+.ritual-step h3{font-family:var(--fd);font-size:1.45rem;line-height:1.12;color:var(--cream);margin-bottom:.55rem}
+.ritual-step p{color:var(--muted3);line-height:1.55;font-size:.94rem;flex:1}
+.ritual-link{align-self:flex-start;margin-top:1rem;background:none;border:0;border-bottom:1px solid rgba(200,169,110,.55);color:var(--gold2);font:600 .9rem var(--sans);padding:.25rem 0;cursor:pointer}
+.ritual-link:hover{color:var(--cream);border-color:var(--cream)}
+.passport-home{background:radial-gradient(ellipse at 88% 0,rgba(200,169,110,.10),transparent 28rem),#0a0a09}
+.passport-stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.passport-stat{padding:1.2rem;border-right:1px solid var(--border)}
+.passport-stat:last-child{border-right:0}
+.passport-stat strong{display:block;font-family:var(--fd);font-size:2.25rem;color:var(--gold2);line-height:1}
+.passport-stat span{display:block;margin-top:.45rem;color:var(--muted2);font-size:.88rem}
+.passport-stamps{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.25rem}
+.passport-stamp{border:1px solid rgba(200,169,110,.42);color:var(--gold2);border-radius:999px;padding:.48rem .8rem;font:600 .86rem var(--sans);background:rgba(200,169,110,.06)}
+.passport-stamp.locked{color:var(--muted);border-color:rgba(240,232,216,.14);background:transparent}
+.passport-note{color:var(--muted2);margin-top:1rem;line-height:1.55}
+.passport-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.35rem}
+.passport-clusters{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.passport-cluster{border-bottom:1px solid rgba(200,169,110,.45);color:var(--cream);padding:.2rem 0;font-size:.92rem}
+.quiz-share-status{color:var(--gold2);min-height:1.4em;margin-top:.8rem}
+.after-film{margin:3.2rem 0;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:minmax(220px,.8fr) 1.6fr;gap:2.5rem}
+.after-film-label{color:var(--gold);font-weight:650;font-family:var(--sans)}
+.after-film h2{font-family:var(--fd);color:var(--cream);font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.12;margin:.55rem 0 0}
+.after-film-answer{color:var(--muted3);font-family:var(--fd);font-size:1.16rem;line-height:1.75}
+.after-film-answer strong{color:var(--cream)}
+.feature-ritual{margin-bottom:1px}
+.feature-ritual .ritual-grid{margin-top:1.2rem}
+@media(max-width:1000px){.ritual-grid{grid-template-columns:repeat(2,1fr)}.ritual-step:nth-child(2){border-right:0}.ritual-step:nth-child(-n+2){border-bottom:1px solid var(--border)}.passport-stats{grid-template-columns:repeat(3,1fr)}.passport-stat:nth-child(3){border-right:0}.passport-stat:nth-child(-n+3){border-bottom:1px solid var(--border)}}
+@media(max-width:700px){.ritual-section,.passport-home{padding:2.4rem 1.25rem}.ritual-head,.passport-head{display:block}.ritual-head p,.passport-head p{margin-top:.8rem}.ritual-grid,.passport-stats{grid-template-columns:1fr}.ritual-step,.passport-stat{border-right:0;border-bottom:1px solid var(--border);min-height:0}.ritual-step:last-child,.passport-stat:last-child{border-bottom:0}.after-film{grid-template-columns:1fr;gap:1rem}}
 </style>
 </head>
 <body>
@@ -1859,6 +1898,7 @@ footer *{font-family:var(--sans)}
     <li id="nl-weekly"><button type="button" onclick="nav('weekly')">Consigli</button></li>
     <li id="nl-quiz"><button type="button" onclick="nav('quiz')">Quiz</button></li>
     <li id="nl-cineclub"><button type="button" onclick="nav('cineclub')">Cineclub</button></li>
+    <li id="nl-passaporto"><button type="button" onclick="nav('passaporto')">Passaporto</button></li>
   </ul>
   <div style="display:flex;align-items:center;gap:.8rem;flex-shrink:0">
     <button style="display:flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);background:transparent;border:.5px solid var(--border);padding:.38rem .9rem;cursor:pointer;transition:all .3s" id="search-btn" onclick="openSearch()" title="Cerca (Cmd+K)">
@@ -1883,6 +1923,7 @@ footer *{font-family:var(--sans)}
     <li id="mnl-weekly"><button type="button" onclick="nav('weekly');closeMobNav()">Consigli</button></li>
     <li id="mnl-quiz"><button type="button" onclick="nav('quiz');closeMobNav()">Quiz</button></li>
     <li id="mnl-cineclub"><button type="button" onclick="nav('cineclub');closeMobNav()">Cineclub</button></li>
+    <li id="mnl-passaporto"><button type="button" onclick="nav('passaporto');closeMobNav()">Passaporto cinefilo</button></li>
     <li><button type="button" onclick="openSearch();closeMobNav()" style="color:var(--gold)">Cerca</button></li>
   </ul>
 </div>
@@ -1919,6 +1960,20 @@ footer *{font-family:var(--sans)}
     <div class="weekly-inner" id="weekly-inner"></div>
   </div>
 
+
+  <section class="ritual-section" aria-labelledby="ritual-title">
+    <div class="ritual-head"><h2 id="ritual-title">Il rituale<br>della <em>settimana</em></h2><p>Non un archivio da visitare una volta sola: un consiglio il lunedì, un film da guardare, un appuntamento il venerdì e un frame da indovinare ogni giorno.</p></div>
+    <div class="ritual-grid" aria-label="Il rituale della settimana">
+      <article class="ritual-step"><div class="ritual-day">Lunedì</div><h3>Il consiglio</h3><p>Una scena nuova da scoprire: <span class="ritual-weekly-title">il consiglio di questa settimana</span>.</p><button class="ritual-link" type="button" onclick="nav('weekly')">Vedi il consiglio</button></article>
+      <article class="ritual-step"><div class="ritual-day">Durante la settimana</div><h3>Guarda il film</h3><p><span class="club-film-name">Manchester by the Sea</span>, quando puoi e sulla tua piattaforma. Poi entra nella stanza senza spoiler per gli altri.</p><button class="ritual-link" type="button" onclick="nav('cineclub')">Apri il Cineclub</button></article>
+      <article class="ritual-step"><div class="ritual-day">Venerdì, ore 21</div><h3>Ci ritroviamo</h3><p>Play simultaneo per chi vuole il formato sincrono, silenzio durante il film, discussione subito dopo. Prossimo appuntamento: <span class="ritual-next-date">venerdì alle 21</span>.</p><button class="ritual-link" type="button" onclick="nav('cineclub')">Partecipa al test</button></article>
+      <article class="ritual-step"><div class="ritual-day">Ogni giorno</div><h3>Un frame da indovinare</h3><p>Il quiz quotidiano è il piccolo ritorno: riconosci film e regista, condividi il punteggio e sfida qualcuno.</p><button class="ritual-link" type="button" onclick="nav('quiz')">Gioca al quiz</button></article>
+    </div>
+  </section>
+  <section class="passport-home" aria-labelledby="passport-home-title">
+    <div class="passport-head"><h2 id="passport-home-title">Il tuo<br><em>passaporto</em></h2><p>Scene aperte, registi incontrati e ossessioni visive raccolte lungo il percorso. Nessun account: resta salvato solo su questo dispositivo.</p></div>
+    <div id="passport-home-summary"></div>
+  </section>
   <div id="sa" class="sec-head"><span class="sec-label">Archivio scene</span><div class="sec-line"></div><span class="sec-count" id="fc">93 scene</span></div>
   <div id="combo-filters" style="display:flex;align-items:center;gap:.8rem;padding:.65rem 2.8rem;border-bottom:.5px solid var(--border);background:rgba(8,8,8,.98);flex-wrap:wrap">
     <label class="sr-only" for="fdir" style="position:absolute;left:-9999px">Filtra per regista</label><select id="fdir" aria-label="Filtra per regista" onchange="applyComboFilters()" style="font-family:var(--sans);font-size:.5rem;letter-spacing:.1em;background:var(--bg2);border:.5px solid var(--border);color:var(--cream);padding:.32rem 1.8rem .32rem .7rem;cursor:pointer;text-transform:uppercase;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23c8a96e'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .5rem center">
@@ -2289,10 +2344,133 @@ function quizSubmit(){
     document.getElementById('quiz-streak').textContent=saved.streak+' giorni';
   }
   result.hidden=false;
+  if(typeof passportRecordQuiz==='function')passportRecordQuiz(quizState);
   result.innerHTML='<h3>'+(filmOk&&directorOk?'Frame riconosciuto.':filmOk||directorOk?'Ci sei quasi.':'Il frame resta misterioso.')+'</h3>'+
     '<p>Era <strong>'+escapeHtml(s.film)+'</strong> ('+s.year+') di <strong>'+escapeHtml(s.director)+'</strong> — “'+escapeHtml(s.scene)+'”. Punteggio: '+quizState.score+'/100.</p>'+
-    '<div class="quiz-actions"><button class="btn-gold" type="button" onclick="showScene('+s.id+')">Leggi l’analisi della scena</button>'+
-    '<button class="btn-outline" type="button" onclick="quizStart(false)">Un altro frame</button></div>';
+    '<div class="quiz-actions"><button class="btn-gold" type="button" onclick="quizShare()">Condividi il risultato</button>'+
+    '<button class="btn-outline" type="button" onclick="quizDownloadCard()">Scarica la card</button>'+
+    '<button class="btn-outline" type="button" onclick="showScene('+s.id+')">Leggi l’analisi della scena</button>'+
+    '<button class="btn-outline" type="button" onclick="quizStart(false)">Un altro frame</button></div>'+
+    '<p class="quiz-share-status" id="quiz-share-status" aria-live="polite"></p>';
+}
+
+/* ── V6: passaporto locale e condivisione quiz ── */
+const CLUB_FILM={title:'Manchester by the Sea',note:'Film pilota del Cineclub: ognuno lo guarda quando può, sulla propria piattaforma, entro la finestra indicata sotto. La discussione si apre solo per chi lo ha finito.'};
+const PASSPORT_KEY='cinemap-passport-v1';
+function passportDefault(){return {scenes:[],directors:[],clusters:[],quizCompleted:0,quizDailyDates:[],best:0,streak:0,updatedAt:null};}
+function passportLoad(){
+  let data=passportDefault();
+  try{data={...data,...JSON.parse(localStorage.getItem(PASSPORT_KEY)||'{}')};}catch(e){}
+  ['scenes','directors','clusters','quizDailyDates'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[];});
+  const quiz=quizStorage();
+  data.best=Math.max(Number(data.best)||0,Number(quiz.best)||0);
+  data.streak=Math.max(Number(data.streak)||0,Number(quiz.streak)||0);
+  return data;
+}
+function passportSave(data){
+  data.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(PASSPORT_KEY,JSON.stringify(data));}catch(e){}
+  passportRender();
+}
+function passportAdd(list,value){if(value!==undefined&&value!==null&&!list.includes(value))list.push(value);}
+function passportRecordScene(scene){
+  if(!scene)return;
+  const data=passportLoad();
+  passportAdd(data.scenes,scene.id);passportAdd(data.directors,scene.did);
+  (scene.kw||[]).forEach(k=>passportAdd(data.clusters,k));
+  passportSave(data);
+}
+function passportRecordDirector(directorId){
+  if(!directorId)return;
+  const data=passportLoad();passportAdd(data.directors,directorId);passportSave(data);
+}
+function passportRecordQuiz(state){
+  if(!state||!state.done)return;
+  const data=passportLoad();const quiz=quizStorage();
+  data.quizCompleted=(Number(data.quizCompleted)||0)+1;
+  if(state.daily)passportAdd(data.quizDailyDates,quizTodayKey());
+  data.best=Math.max(Number(data.best)||0,Number(quiz.best)||0,state.score||0);
+  data.streak=Math.max(Number(data.streak)||0,Number(quiz.streak)||0);
+  passportSave(data);
+}
+function passportBadges(data){
+  const sceneCount=data.scenes.length,directorCount=data.directors.length,clusterCount=data.clusters.length;
+  const hasDouble=data.clusters.some(k=>/doppio|identit|sogno|surrealismo/i.test(k));
+  return [
+    {label:'Prima scena',earned:sceneCount>=1,hint:'Apri una scena'},
+    {label:'Cinque registi',earned:directorCount>=5,hint:'Esplora 5 registi'},
+    {label:'Dieci scene',earned:sceneCount>=10,hint:'Apri 10 scene'},
+    {label:'Serie di 7 giorni',earned:(data.streak||0)>=7||data.quizDailyDates.length>=7,hint:'Quiz per 7 giorni'},
+    {label:'Occhio per le ossessioni',earned:clusterCount>=5,hint:'Incontra 5 cluster'},
+    {label:'Esploratore del doppio',earned:hasDouble,hint:'Attraversa sogno o surrealismo'}
+  ];
+}
+function passportSummaryHtml(data){
+  const badges=passportBadges(data);
+  const clusterLabels=data.clusters.map(k=>(typeof KW!=='undefined'&&KW[k]?KW[k].label:k.replace(/-/g,' ')));
+  return '<div class="passport-stats">'+
+    '<div class="passport-stat"><strong>'+data.scenes.length+'</strong><span>scene aperte</span></div>'+
+    '<div class="passport-stat"><strong>'+data.directors.length+'</strong><span>registi esplorati</span></div>'+
+    '<div class="passport-stat"><strong>'+data.quizCompleted+'</strong><span>quiz completati</span></div>'+
+    '<div class="passport-stat"><strong>'+(data.best||0)+'</strong><span>miglior punteggio</span></div>'+
+    '<div class="passport-stat"><strong>'+(data.streak||0)+'</strong><span>giorni di serie</span></div></div>'+
+    '<div class="passport-stamps" aria-label="Timbri del passaporto">'+badges.map(b=>'<span class="passport-stamp'+(b.earned?'':' locked')+'" title="'+escapeHtml(b.hint)+'">'+(b.earned?'✦ ':'○ ')+escapeHtml(b.label)+'</span>').join('')+'</div>'+
+    (clusterLabels.length?'<p class="passport-note">Ossessioni incontrate:</p><div class="passport-clusters">'+clusterLabels.map(c=>'<span class="passport-cluster">'+escapeHtml(c)+'</span>').join('')+'</div>':'<p class="passport-note">Apri la prima scena: il passaporto inizierà a raccogliere registi e ossessioni visive.</p>');
+}
+function passportRender(){
+  const data=passportLoad();const html=passportSummaryHtml(data);
+  ['passport-home-summary','passport-summary'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+}
+function passportReset(){
+  if(!confirm('Azzerare il passaporto salvato su questo dispositivo?'))return;
+  try{localStorage.removeItem(PASSPORT_KEY);}catch(e){}
+  passportRender();
+}
+function quizShareText(){
+  const saved=quizStorage();const score=quizState?quizState.score:0;
+  const streak=saved.streak||passportLoad().streak||0;
+  const date=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  const mode=quizState&&quizState.daily?'quiz del frame di oggi':'quiz del frame';
+  return 'Ho fatto '+score+'/100 nel '+mode+' di The Cinemap ('+date+'). Serie: '+streak+' '+(streak===1?'giorno':'giorni')+'. Riesci a riconoscere film e regista da un solo fotogramma? Sfida aperta: https://www.thecinemap.it/quiz';
+}
+async function quizShare(){
+  const text=quizShareText();const status=document.getElementById('quiz-share-status');
+  try{
+    if(navigator.share){await navigator.share({title:'Quiz del frame — The Cinemap',text,url:'https://www.thecinemap.it/quiz'});if(status)status.textContent='Risultato condiviso.';return;}
+    throw new Error('Web Share non disponibile');
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    try{await navigator.clipboard.writeText(text);if(status)status.textContent='Testo copiato: incollalo dove vuoi condividere la sfida.';}
+    catch(err){if(status)status.textContent=text;}
+  }
+}
+function quizCardCanvas(){
+  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+  const ctx=canvas.getContext('2d');const saved=quizStorage();
+  const score=quizState?quizState.score:0;const streak=saved.streak||passportLoad().streak||0;
+  const date=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  ctx.fillStyle='#0a0a09';ctx.fillRect(0,0,1080,1350);
+  const grad=ctx.createRadialGradient(860,180,40,860,180,620);grad.addColorStop(0,'rgba(200,169,110,.34)');grad.addColorStop(1,'rgba(200,169,110,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);
+  ctx.strokeStyle='rgba(200,169,110,.55)';ctx.lineWidth=2;ctx.strokeRect(54,54,972,1242);
+  ctx.fillStyle='#f0e8d8';ctx.font='600 44px Archivo, Arial, sans-serif';ctx.fillText('CINE',92,140);ctx.fillStyle='#c8a96e';ctx.fillText('MAP',218,140);
+  ctx.fillStyle='#c8a96e';ctx.font='600 30px Archivo, Arial, sans-serif';ctx.fillText('Quiz del frame',92,250);
+  ctx.fillStyle='#f0e8d8';ctx.font='italic 600 92px Fraunces, Georgia, serif';ctx.fillText('Un fotogramma.',92,380);ctx.fillText('Due risposte.',92,485);
+  ctx.fillStyle='#c8a96e';ctx.font='650 250px Fraunces, Georgia, serif';ctx.fillText(String(score),86,790);
+  ctx.fillStyle='#f0e8d8';ctx.font='600 42px Archivo, Arial, sans-serif';ctx.fillText('/ 100',470,790);
+  ctx.font='500 38px Archivo, Arial, sans-serif';ctx.fillText('Serie: '+streak+' '+(streak===1?'giorno':'giorni'),92,890);
+  ctx.fillStyle='rgba(240,232,216,.72)';ctx.font='400 32px Archivo, Arial, sans-serif';ctx.fillText(date,92,955);
+  ctx.fillStyle='#f0e8d8';ctx.font='italic 500 44px Fraunces, Georgia, serif';ctx.fillText('Riesci a fare meglio?',92,1090);
+  ctx.fillStyle='#c8a96e';ctx.font='600 34px Archivo, Arial, sans-serif';ctx.fillText('thecinemap.it/quiz',92,1195);
+  return canvas;
+}
+function quizDownloadCard(){
+  const status=document.getElementById('quiz-share-status');
+  quizCardCanvas().toBlob(blob=>{
+    if(!blob){if(status)status.textContent='Non sono riuscito a generare la card.';return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='the-cinemap-quiz-'+quizTodayKey()+'.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    if(status)status.textContent='Card scaricata, pronta da condividere.';
+  },'image/png');
 }
 function clubNextSync(){
   const now=new Date();const next=new Date(now);
@@ -2308,6 +2486,10 @@ function clubInit(){
   const fmt=new Intl.DateTimeFormat('it-IT',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const dateEl=document.getElementById('club-next-date');
   if(dateEl)dateEl.textContent=fmt.format(next)+' — proposta da confermare con i primi partecipanti.';
+  document.querySelectorAll('.ritual-next-date').forEach(el=>el.textContent=fmt.format(next));
+  document.querySelectorAll('.club-film-name').forEach(el=>el.textContent=CLUB_FILM.title);
+  const clubTitle=document.getElementById('club-film-title');if(clubTitle)clubTitle.textContent=CLUB_FILM.title;
+  const clubMeta=document.getElementById('club-film-meta');if(clubMeta)clubMeta.textContent=CLUB_FILM.note;
   const windowEl=document.getElementById('club-window');
   if(windowEl){
     const start=new Date(next);start.setDate(start.getDate()-6);
@@ -2375,6 +2557,7 @@ function enhanceKeyboardCards(root=document){
 }
 document.addEventListener('DOMContentLoaded',()=>{
   updateDerivedCounters();
+  passportRender();
   clubInit();
   enhanceKeyboardCards();
   new MutationObserver(()=>enhanceKeyboardCards()).observe(document.body,{childList:true,subtree:true});
@@ -2838,6 +3021,7 @@ function renderScenes(filter){
 
 // ── RENDER DIRECTORS ──
 function showDirectorPage(dirId){
+  if(typeof passportRecordDirector==='function')passportRecordDirector(dirId);
   const d=allDirectors().find(x=>x.id===dirId);if(!d)return;
   const info=DIRECTOR_INFO[dirId]||null;
   const scenes=SCENES.filter(s=>s.did===dirId);
@@ -2956,6 +3140,7 @@ function renderDirectors(){
 // ── SHOW SCENE DETAIL ──
 async function showScene(id, pushState=true){
   const s=SCENES.find(x=>x.id===id);if(!s)return;
+  if(typeof passportRecordScene==='function')passportRecordScene(s);
   if(pushState){ try{ history.pushState({scene:id}, '', '/scena/'+id+'-'+s.film.toLowerCase().replace(/[^a-z0-9]+/g,'-')); }catch(e){} }
   // ── Meta tag dinamici per SEO e condivisione social ──
   const sceneSlug = id+'-'+s.film.toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -2994,6 +3179,11 @@ async function showScene(id, pushState=true){
     "keywords": (s.kw||[]).concat([s.director, s.film, 'cinema d autore', 'analisi scena']).join(', ')
   };
   ldEl.textContent = JSON.stringify(ldData);
+  const afterFilmQuestion = 'Cosa significa la scena “'+s.scene+'” in '+s.film+'?';
+  const afterFilmAnswer = s.intro.replace(/<[^>]*>/g,'').split(/(?<=[.!?])\s+/).slice(0,2).join(' ');
+  let faqEl=document.getElementById('scene-faq-ld');
+  if(!faqEl){faqEl=document.createElement('script');faqEl.type='application/ld+json';faqEl.id='scene-faq-ld';document.head.appendChild(faqEl);}
+  faqEl.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":afterFilmQuestion,"acceptedAnswer":{"@type":"Answer","text":afterFilmAnswer}}]});
 
   // og:image e twitter:image — locandina TMDB
   searchMovieImg(s.film, s.year, 'w780').then(function(url){
@@ -3087,6 +3277,10 @@ async function showScene(id, pushState=true){
       </div>
     </div>
     ${videoHtml}
+    <section class="after-film" aria-labelledby="after-film-title">
+      <div><p class="after-film-label">La domanda dopo il film</p><h2 id="after-film-title">${afterFilmQuestion}</h2></div>
+      <div class="after-film-answer"><p>${afterFilmAnswer}</p><p>La risposta breve è solo l’inizio: sotto, l’analisi smonta regia, sceneggiatura e simbologia della scena.</p></div>
+    </section>
     <section class="essay" aria-labelledby="essay-title">
       <header class="essay-head">
         <div>
@@ -3278,12 +3472,27 @@ function resetMeta(){
   const ldEl = document.getElementById('scene-ld');
   if(ldEl) ldEl.remove();
 }
+function setPageMeta(title,description,path){
+  const url='https://www.thecinemap.it'+path;
+  document.title=title;
+  const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.setAttribute('content',value);};
+  set('meta[name="description"]',description);set('meta[property="og:title"]',title);
+  set('meta[property="og:description"]',description);set('meta[property="og:url"]',url);
+  set('meta[property="og:type"]','website');set('meta[name="twitter:title"]',title);set('meta[name="twitter:description"]',description);
+  const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.setAttribute('href',url);
+  const ld=document.getElementById('scene-ld');if(ld)ld.remove();
+  const faq=document.getElementById('scene-faq-ld');if(faq)faq.remove();
+}
 function nav(view, pushState=true){
   document.querySelectorAll('nav ul li').forEach(l=>l.classList.remove('active'));
   document.querySelectorAll('.mob-nav ul li').forEach(l=>l.classList.remove('active'));
   const el=document.getElementById('nl-'+view);if(el)el.classList.add('active');
   const mel=document.getElementById('mnl-'+view);if(mel)mel.classList.add('active');
   if(view==='home') resetMeta();
+  if(view==='quiz')setPageMeta('Quiz del frame | The Cinemap','Indovina film e regista da un fotogramma: il quiz quotidiano di The Cinemap, senza spoiler e con punteggio condivisibile.','/quiz');
+  if(view==='cineclub')setPageMeta('Cineclub | The Cinemap','Il rituale settimanale di The Cinemap: guarda il film, entra nella stanza dopo la visione e ritrova gli altri il venerdì alle 21.','/cineclub');
+  if(view==='weekly')setPageMeta('Consiglio della settimana | The Cinemap','Ogni settimana una scena da scoprire e analizzare: il consiglio editoriale automatico di The Cinemap.','/weekly');
+  if(view==='passaporto'){setPageMeta('Passaporto cinefilo | The Cinemap','Scene aperte, registi esplorati, quiz e ossessioni visive raccolte sul tuo dispositivo.','/passaporto');if(typeof passportRender==='function')passportRender();}
   showView(view);window.scrollTo({top:0,behavior:'smooth'});
   if(view==='map')setTimeout(()=>buildGraph(),120);
   if(view==='timeline')setTimeout(()=>buildTimeline(),80);
@@ -3749,6 +3958,7 @@ function renderCurrentWeekly(){
   const s = SCENES.find(x=>x.id===pick.sceneId);
   const el = document.getElementById('weekly-inner');
   if(!el || !s) return;
+  document.querySelectorAll('.ritual-weekly-title').forEach(node=>node.textContent=s.film+' — '+s.scene);
   el.onclick = ()=>{ showScene(s.id); nav('scene', false); };
   el.innerHTML = `
     <div class="weekly-img-wrap" id="wph_${s.id}">
@@ -3888,7 +4098,7 @@ function routeFromURL(){
     show404(); return;
   }
   if(path.startsWith('/confronto/')){const m=path.match(/\/confronto\/(\d+)-vs-(\d+)/);if(m){compareList=[parseInt(m[1]),parseInt(m[2])];openCompare();return;}show404();return;}
-  const views = ['directors','map','percorsi','timeline','weekly','quiz','cineclub'];
+  const views = ['directors','map','percorsi','timeline','weekly','quiz','cineclub','passaporto'];
   for(const v of views){
     if(path === '/'+v || path.startsWith('/'+v+'/')){ nav(v, false); return; }
   }
@@ -4203,6 +4413,28 @@ const _origNav = nav;
 </script>
 
 
+
+<!-- PASSAPORTO CINEFILO -->
+<div class="view feature-view" id="view-passaporto">
+  <div class="feature-hero">
+    <div class="feature-eyebrow">Passaporto cinefilo</div>
+    <h1>Le scene che<br>hai <em>attraversato</em></h1>
+    <p class="feature-lead">Un registro personale del tuo sguardo: scene, registi, quiz e ossessioni visive. Salvato solo su questo dispositivo, senza account e senza inviare dati.</p>
+  </div>
+  <div class="feature-wrap">
+    <section class="feature-panel" aria-labelledby="passport-title">
+      <h2 id="passport-title">Il tuo passaporto</h2>
+      <div id="passport-summary"></div>
+      <div class="passport-actions">
+        <button class="btn-gold" type="button" onclick="nav('quiz')">Fai il quiz di oggi</button>
+        <button class="btn-outline" type="button" onclick="nav('home')">Esplora una scena</button>
+        <button class="btn-outline" type="button" onclick="passportReset()">Azzera il passaporto</button>
+      </div>
+      <p class="passport-note">Privacy: scene aperte, registi esplorati, risultati del quiz e timbri sono conservati nel browser tramite localStorage. Se cambi dispositivo o cancelli i dati del sito, il passaporto riparte da zero.</p>
+    </section>
+  </div>
+</div>
+
 <!-- QUIZ -->
 <div class="view feature-view" id="view-quiz">
   <div class="feature-hero">
@@ -4252,6 +4484,16 @@ const _origNav = nav;
     <p class="feature-lead">A volte finisci un film e non vuoi una recensione: vuoi qualcuno con cui restarci dentro ancora un po’. Proviamo due formati e capiamo insieme quale funziona.</p>
   </div>
   <div class="feature-wrap">
+    <section class="feature-panel feature-ritual" aria-labelledby="club-ritual-title">
+      <h2 id="club-ritual-title">Il rituale della settimana</h2>
+      <p>Il Cineclub non è una stanza isolata: è il momento in cui il consiglio, il film e il quiz quotidiano diventano una conversazione.</p>
+      <div class="ritual-grid" aria-label="Il rituale della settimana">
+      <article class="ritual-step"><div class="ritual-day">Lunedì</div><h3>Il consiglio</h3><p>Una scena nuova da scoprire: <span class="ritual-weekly-title">il consiglio di questa settimana</span>.</p><button class="ritual-link" type="button" onclick="nav('weekly')">Vedi il consiglio</button></article>
+      <article class="ritual-step"><div class="ritual-day">Durante la settimana</div><h3>Guarda il film</h3><p><span class="club-film-name">Manchester by the Sea</span>, quando puoi e sulla tua piattaforma. Poi entra nella stanza senza spoiler per gli altri.</p><button class="ritual-link" type="button" onclick="nav('cineclub')">Apri il Cineclub</button></article>
+      <article class="ritual-step"><div class="ritual-day">Venerdì, ore 21</div><h3>Ci ritroviamo</h3><p>Play simultaneo per chi vuole il formato sincrono, silenzio durante il film, discussione subito dopo. Prossimo appuntamento: <span class="ritual-next-date">venerdì alle 21</span>.</p><button class="ritual-link" type="button" onclick="nav('cineclub')">Partecipa al test</button></article>
+      <article class="ritual-step"><div class="ritual-day">Ogni giorno</div><h3>Un frame da indovinare</h3><p>Il quiz quotidiano è il piccolo ritorno: riconosci film e regista, condividi il punteggio e sfida qualcuno.</p><button class="ritual-link" type="button" onclick="nav('quiz')">Gioca al quiz</button></article>
+    </div>
+    </section>
     <div class="club-cards">
       <section class="feature-panel" aria-labelledby="club-async-title">
         <span class="club-badge">Formato A · Asincrono</span>
@@ -4363,6 +4605,13 @@ const _origNav = nav;
     </div>
   </div>
   <p style="font-family:var(--fs);font-style:italic;color:var(--muted2);padding:0 2.8rem 2.5rem;max-width:640px;font-size:.95rem;line-height:1.7">Una scena diversa ogni settimana, scelta automaticamente dall’archivio. Qui trovi le dodici settimane precedenti.</p>
+<section class="ritual-section" aria-labelledby="weekly-ritual-title"><div class="ritual-head"><h2 id="weekly-ritual-title">Il rituale<br>della <em>settimana</em></h2><p>Il consiglio del lunedì è l’inizio: poi il film del Cineclub, l’appuntamento del venerdì e il quiz quotidiano.</p></div><div class="ritual-grid" aria-label="Il rituale della settimana">
+      <article class="ritual-step"><div class="ritual-day">Lunedì</div><h3>Il consiglio</h3><p>Una scena nuova da scoprire: <span class="ritual-weekly-title">il consiglio di questa settimana</span>.</p><button class="ritual-link" type="button" onclick="nav('weekly')">Vedi il consiglio</button></article>
+      <article class="ritual-step"><div class="ritual-day">Durante la settimana</div><h3>Guarda il film</h3><p><span class="club-film-name">Manchester by the Sea</span>, quando puoi e sulla tua piattaforma. Poi entra nella stanza senza spoiler per gli altri.</p><button class="ritual-link" type="button" onclick="nav('cineclub')">Apri il Cineclub</button></article>
+      <article class="ritual-step"><div class="ritual-day">Venerdì, ore 21</div><h3>Ci ritroviamo</h3><p>Play simultaneo per chi vuole il formato sincrono, silenzio durante il film, discussione subito dopo. Prossimo appuntamento: <span class="ritual-next-date">venerdì alle 21</span>.</p><button class="ritual-link" type="button" onclick="nav('cineclub')">Partecipa al test</button></article>
+      <article class="ritual-step"><div class="ritual-day">Ogni giorno</div><h3>Un frame da indovinare</h3><p>Il quiz quotidiano è il piccolo ritorno: riconosci film e regista, condividi il punteggio e sfida qualcuno.</p><button class="ritual-link" type="button" onclick="nav('quiz')">Gioca al quiz</button></article>
+    </div>
+  </section>
   <div class="weekly-archive-grid" id="weekly-archive-grid"></div>
 </div>
 <div id="view-timeline" class="view">
